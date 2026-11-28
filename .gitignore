@@ -1,0 +1,24 @@
+# local runs and real data never go in
+# folders learners and instructors create for their own runs
+MY_*/
+outputs/*
+!outputs/.gitkeep
+input/*
+!input/README.md
+
+# demonstration data and answers are shared on Drive only, never committed
+teaching_package/case*/
+teaching_package/instructor/
+send_*
+*answer_key*
+
+__pycache__/
+*.py[cod]
+check_report.csv
+.env
+.env.*
+.DS_Store
+Thumbs.db
+.vscode/
+.claude/
+.codex/

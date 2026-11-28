@@ -1,0 +1,9 @@
+{
+  "_note": "Teaching assumptions only. Replace with the contract and the office procedure before any real use. Public holidays are ignored.",
+  "owner_design_query": "Project Engineer",
+  "owner_supervising_officer_query": "Contract Manager",
+  "due_soon_calendar_days": 7,
+  "chase_working_days_before": 2,
+  "technical_check_role": "Design Coordinator",
+  "release_role": "Contract Manager"
+}
