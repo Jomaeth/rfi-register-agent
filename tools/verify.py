@@ -65,7 +65,7 @@ def step_case(n):
     out = io.StringIO()
     with contextlib.redirect_stdout(out):
         code = check_register.main(["--case", n, str(PACKAGE / f"case{n}" / "expected_output")])
-    total = re.search(r"合共 (\d+)/(\d+) 通過", out.getvalue())
+    total = re.search(r"Total (\d+)/(\d+) passed", out.getvalue())
     docs = [] if (PACKAGE / f"case{n}" / "CASE.md").exists() else [f"case{n}/CASE.md is missing"]
     bad = ([] if code == 0 else [out.getvalue()]) + docs
     return bad, f"{total.group(1)}/{total.group(2)} cells" if total else "no result"
@@ -138,7 +138,6 @@ def main():
         print(f"\nVERIFY: INCOMPLETE - code checks passed ({len(steps)}/{len(steps)}), but NO CASE WAS CHECKED.")
         print("The demonstration data is not in Git. Copy case1/, case2/, case3/ and instructor/ from the")
         print("shared teaching package into teaching_package/ and run again.")
-        print("案例資料不在 Git；請把教學包放入 teaching_package/ 後再執行。")
         return 2
     print(f"\nVERIFY: PASS ({len(steps)}/{len(steps)} steps)")
     return 0

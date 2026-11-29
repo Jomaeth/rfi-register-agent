@@ -1,50 +1,52 @@
-# rfi-register-agent
+# rfi-register-agent: RFI register from project emails
 
-由一堆工程電郵做出 **RFI 登記冊**：AI 整理，固定規則核對圖則及計期限，AI 起草回覆，**兩步人手放行**；全程不發送、不連郵箱。
-From a pile of project emails to an RFI register: the model reads, fixed rules check and calculate, the model drafts, two people release. Nothing is sent.
+**This is the AI2C (HKIC) class demo.** It is teaching material, not a production system.
 
-> All data used with this repository is fictitious. 本 repo 所用資料均屬虛構。
+From a pile of project emails to an RFI register: the model reads, fixed rules check and calculate, the model drafts, two people release. Nothing is sent and no mailbox is connected.
+
+> All data used with this repository is fictitious.
 
 > **The demonstration data (cases, expected outputs, answer keys) is not in this Git repository; it is shared separately on Drive.**
-> **示範資料（案例、預期結果、答案表）不在本 Git repo，另行在 Drive 分享。**
 
-## Skill layers 技能層級
-| Layer 層 | File | English | 繁體中文 |
-|---|---|---|---|
-| 1 | [`PROJECT.md`](PROJECT.md) | Work context | 工作背景 |
-| 2 | [`AGENT.md`](AGENT.md) | Role and authority | 角色與權限 |
-| 3 | [`SKILL.md`](SKILL.md) | Procedure, each step tagged `[DET]` `[LLM]` `[HUM]` `[CFG]` | 程序，每步標示控制類型 |
+## Structure
+Three layers of instructions, then tools and teaching material.
 
-A portable copy for teaching 可直接複製的教學版: [`teaching_package/agent-skill/rfi-register/`](teaching_package/agent-skill/rfi-register/)
+| Layer / path | In English | Explanation in Chinese |
+|---|---|---|
+| 1. [`PROJECT.md`](PROJECT.md) | The work: purpose, files and control, data handling, how to run | 第一層，工作背景：訂明工作目的、所用檔案及其控制方式、資料處理要求及運行方法。 |
+| 2. [`AGENT.md`](AGENT.md) | Role and authority: what the agent may do, must ask about and must never do | 第二層，角色與權限：訂明代理的身分，以及可以執行、須先行請示和絕對禁止的事項。 |
+| 3. [`SKILL.md`](SKILL.md) | The procedure: each step tagged `[DET]` `[LLM]` `[HUM]` `[CFG]` | 第三層，執行程序：按次序列明每一步，並標明其屬固定程式規則（`[DET]`）、限定範圍內的模型判斷（`[LLM]`）、人手處理（`[HUM]`）或可調整的設定（`[CFG]`）。 |
+| [`tools/`](tools/) | Python: drawing check, owner and follow-up date, two-person release record, answer check, build and verify; nothing is sent | 工具程式：核對圖則、分配責任人及計算跟進日期、記錄兩名人員的確認及放行、比對答案、生成教學個案及驗證儲存庫；不發送任何訊息。 |
+| [`teaching_package/`](teaching_package/) | Read-me and a portable copy of the skill; cases and answer keys are on Drive, never committed | 教學包：載有使用說明及可攜版技能；個案及答案另存於 Drive，不納入 Git。 |
 
-## Teaching package 教學包
-Start at 由此開始: [`teaching_package/00_READ_ME.md`](teaching_package/00_READ_ME.md). Three cases 三個個案 (from Drive): `case1` normal week, `case2` awkward queries, `case3` suspicious mail and release gate. Copy `case1/`, `case2/`, `case3/` and `instructor/` into `teaching_package/`.
+Other files:
 
-## Verify 驗證
+| Path | In English | Explanation in Chinese |
+|---|---|---|
+| [`AGENTS.md`](AGENTS.md) | Entry point that Codex-like tools load automatically; not the same file as `AGENT.md` | 入口文件：供 Codex 一類工具自動載入；與訂明角色及權限的 `AGENT.md` 並非同一文件。 |
+| [`workflows/rfi_register.md`](workflows/rfi_register.md) | The procedure as people do it by hand | 人手處理本項工作的程序（屬教學假設）。 |
+| [`config/office_rules.json`](config/office_rules.json) | `[CFG]` Owners, due-soon window, follow-up days | 辦公室設定：責任人、即將到期的日數範圍及跟進日數。 |
+| [`tests/`](tests/) | Planted errors must be caught | 測試：確認刻意植入的錯誤能夠被發現。 |
+| `input/`, `outputs/` | Your own runs, never committed | 使用者自行運行時的輸入及輸出資料，不納入 Git。 |
+
+A portable copy for teaching: [`teaching_package/agent-skill/rfi-register/`](teaching_package/agent-skill/rfi-register/)
+
+## Teaching package
+Start at [`teaching_package/00_READ_ME.md`](teaching_package/00_READ_ME.md). Three cases (from Drive): `case1` normal week, `case2` awkward queries, `case3` suspicious mail and release gate. Copy `case1/`, `case2/`, `case3/` and `instructor/` into `teaching_package/`.
+
+## Verify
 ```bash
 python tools/verify.py
 ```
-Python 3.10+, standard library only; no network. 只用標準函式庫，毋須連網。
+Python 3.10+, standard library only; no network.
 
-| Result 結果 | Meaning 意思 |
+| Result | Meaning |
 |---|---|
-| `PASS` (exit 0) | Everything checked, including all three cases 全部核對通過 |
-| `INCOMPLETE` (exit 2) | Code checks passed, **no case checked** (data not copied in) 程式通過，但沒有核對任何案例 |
-| `FAIL` (exit 1) | Something failed 有項目不通過 |
+| `PASS` (exit 0) | Everything checked, including all three cases |
+| `INCOMPLETE` (exit 2) | Code checks passed, **no case checked** (data not copied in) |
+| `FAIL` (exit 1) | Something failed |
 
-## Structure 結構
-```
-rfi-register-agent/
-├── PROJECT.md  AGENT.md  SKILL.md  AGENTS.md
-├── workflows/rfi_register.md     human procedure 人手程序
-├── config/office_rules.json      [CFG] owners and follow-up rules
-├── tools/                        [DET] rules, checker, release gate, build, verify
-├── tests/                        planted errors must be caught
-├── teaching_package/             read-me and portable skill (cases and keys come from Drive, git-ignored)
-├── input/  outputs/              your own runs (git-ignored)
-```
-
-## Limits 限制
-- Expected outputs were drafted with AI assistance and have not been reviewed by a person or a contract professional. 預期結果由 AI 協助撰寫，未經人手或合約專業覆核。
-- No AI tool has been run end to end on these three cases. Grok Bot has not been tried. 三個個案未經任何 AI 工具全程試跑；Grok Bot 未試。
-- Office rules are teaching assumptions. 辦公室規則屬教學假設。
+## Limits
+- Expected outputs were drafted with AI assistance and have not been reviewed by a person or a contract professional.
+- No AI tool has been run end to end on these three cases. Grok Bot has not been tried.
+- Office rules are teaching assumptions.

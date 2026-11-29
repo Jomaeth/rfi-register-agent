@@ -1,5 +1,4 @@
 # Prompt: draft replies (never sent)
-# 指示：起草回覆（不發送）
 
 ```text
 Next step only: DRAFT messages for my review. Do not send them and do not create them in any mailbox.

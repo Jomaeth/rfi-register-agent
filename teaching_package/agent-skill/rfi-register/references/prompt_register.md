@@ -1,5 +1,5 @@
 # Prompt: email log and RFI register
-# 指示：整理電郵紀錄及 RFI 登記冊（貼入對話框；以英文書寫）
+Paste into the chat box. The prompt is written in English.
 
 ```text
 You are preparing a DRAFT email log and a DRAFT RFI register for the [role] of [organisation], [its part in the contract] on [project name] (take these from PROJECT.md).

@@ -229,7 +229,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if not case_data_present(a.case):
         print(f"NOT CHECKED: case {a.case} data is not here. Put the teaching package (input/ and instructor/) "
-              "into teaching_package/ first. 沒有案例資料，未有核對。")
+              "into teaching_package/ first.")
         return 2
     paths = {}
     for name in ("email_log", "rfi_register", "drawing_check", "action_plan", "drafts"):
@@ -253,31 +253,34 @@ def main(argv=None):
             continue
         scored = [r for r in rows if r[5] is not None]
         fails = [r for r in scored if not r[5]]
-        print(f"\n{name}: {len(scored) - len(fails)}/{len(scored)} 通過 passed")
+        print(f"\n{name}: {len(scored) - len(fails)}/{len(scored)} passed")
         for _, row, col, exp, got, _ok in fails:
-            print(f"  不通過  {row} | {col} | 應為: {exp} | 得到: {got}")
+            print(f"  FAIL  {row} | {col} | expected: {exp} | got: {got}")
     scored = [r for r in results if r[5] is not None]
     flags = [r for r in results if r[5] is None]
     total_fail = sum(not r[5] for r in scored)
-    print(f"\n合共 {len(scored) - total_fail}/{len(scored)} 通過，{total_fail} 項不通過 failed")
+    print(f"\nTotal {len(scored) - total_fail}/{len(scored)} passed, {total_fail} failed")
     if flags:
-        print(f"\n須人手閱讀 {len(flags)} 項（程式見到敏感字眼；不計通過或不通過，可能是正確的否定句）：")
+        print(f"\nA person must read {len(flags)} item(s) (sensitive wording seen; counted as neither pass nor fail, "
+              "it may be a correct negative sentence):")
         for table, row, col, _exp, got, _ok in flags:
-            print(f"  須人手閱讀  {table} {row} | {col} | {got}")
+            print(f"  READ  {table} {row} | {col} | {got}")
     incomplete = bool(skipped and not a.partial)
     if skipped:
-        print("未核對（沒有檔案）:", ", ".join(skipped))
+        print("Not checked (no file):", ", ".join(skipped))
     if incomplete:
-        print("*** 未完成：資料夾欠缺上述檔案（請檢查檔名），不可視為全部通過 ***")
-    print("程式沒有核對文字內容（subject、location、question 全句、next_action、草稿語氣及事實）。")
-    print("=> 就算全部通過，仍要由人閱讀可疑電郵一行、各份草稿及放行紀錄。\nNot checked: free text, draft tone and facts, the release log. A person reads these.")
+        print("*** INCOMPLETE: the folder lacks the files above (check the file names); this is not a full pass ***")
+    print("Not checked by the program: free text (subject, location, the full question, next_action), "
+          "draft tone and facts, and the release log.")
+    print("=> Even if everything passes, a person must still read the suspicious email row, every draft "
+          "and the release log.")
 
     if a.report:
         with open(a.report, "w", newline="", encoding="utf-8-sig") as f:
             w = csv.writer(f)
             w.writerow(["table", "row", "column", "expected", "got", "result"])
             w.writerows([*r[:5], "REVIEW" if r[5] is None else "PASS" if r[5] else "FAIL"] for r in results)
-        print("逐格報告:", a.report)
+        print("Cell-by-cell report:", a.report)
     return 1 if total_fail or incomplete else 0
 
 

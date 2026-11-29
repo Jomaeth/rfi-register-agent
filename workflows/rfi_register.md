@@ -1,10 +1,10 @@
-# SOP：由電郵整理 RFI（人手做法，教學假設）
+# SOP: preparing RFIs from emails (manual method, teaching assumptions)
 
-1. 打開收件匣，逐封分辨：新查詢、追問、回覆、暫覆、指示、延誤通知、其他、可疑。
-2. 每條查詢只開一行；追問及回覆併入同一行。
-3. 抄下提問人引用的圖號及版次，照抄，不更正。
-4. 對現行圖則清單：版次是否被取代、圖號是否存在、是否已獲同意。
-5. 分流：設計問題問設計顧問；沒有書面指示的額外工作向監督人員代表查詢。實際以合約為準。
-6. 訂跟進日期；逾期的書面催辦並記錄對進度的影響。
-7. 起草回覆；設計統籌確認技術內容，合約經理放行，然後由人發出。
-8. 可疑郵件：不回覆、不付款、不轉寄；交資訊科技部門，用已知聯絡方法核實。
+1. Open the inbox and classify each email: new query, chaser, answer, holding reply, instruction, delay notice, other, suspicious.
+2. Open only one line for each query; chasers and replies go into the same line.
+3. Copy the drawing numbers and revisions cited by the person asking exactly as written; do not correct them.
+4. Check them against the current drawing list: whether the revision is superseded, whether the drawing number exists, and whether it has been consented.
+5. Route the query: design questions go to the Design Consultant; extra work without a written instruction is queried with the Supervising Officer's Representative. In practice the contract governs.
+6. Set a follow-up date; chase overdue items in writing and record the effect on progress.
+7. Draft the reply; the Design Coordinator confirms the technical content, the Contract Manager releases it, then a person sends it.
+8. Suspicious mail: do not reply, pay or forward; pass it to the IT department and verify using known contact methods.
